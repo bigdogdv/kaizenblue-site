@@ -1,0 +1,123 @@
+---
+// "How your contract is protected" — matches what api/app.py + api/worker.py actually do.
+// compact=true: narrow vertical version (upload page, and the mobile fallback on the landing page).
+const { compact = false } = Astro.props;
+const B = "#0d60ba", BB = "#3d86d6", T = "#eaeef7", M = "#9aa4bd", D = "#69748c", S = "#0e1525", S2 = "#131d31", G = "#3fb984", A = "#e3a33b";
+const node = (x, y, w, h, n, title, lines, accent = B) => ({ x, y, w, h, n, title, lines, accent });
+const server = [
+  node(250, 78, 230, 118, "2", "Original stored encrypted", ["Received over TLS on our server.", "The PDF is encrypted at rest and", "never sent anywhere else."]),
+  node(510, 78, 230, 118, "3", "Identifiers stripped on arrival", ["Parties, people, contacts, addresses,", "bank and company IDs are tokenised", "before any AI sees the text."], G),
+  node(510, 250, 230, 118, "5", "Names put back for you only", ["The token map stays encrypted here.", "Real names reappear only in your", "own report and workbook."], G),
+  node(250, 250, 230, 118, "6", "Ready via your private token", ["Download the report (PDF) and", "Contract Owner Workbook (.xlsx).", "No account and no email copies."]),
+];
+---
+{!compact && (
+<figure class="sf sf--full" aria-labelledby="sf-cap">
+<svg viewBox="0 0 1000 470" role="img" aria-labelledby="sf-t sf-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="sf-t">How your contract is protected</title>
+  <desc id="sf-d">You upload over TLS. On the Kaizen Blue server the original is stored encrypted and identifying details are stripped. Only the redacted text goes to the AI model, under commercial terms that exclude training. Names are restored only in your report and workbook. Everything is deleted after 30 days or on request.</desc>
+  <defs>
+    <marker id="sf-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill={BB}/></marker>
+    <marker id="sf-arg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill={G}/></marker>
+    <linearGradient id="sf-zone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={B} stop-opacity=".16"/><stop offset="1" stop-color={B} stop-opacity=".05"/></linearGradient>
+  </defs>
+
+  <!-- KZB server boundary -->
+  <rect x="222" y="30" width="546" height="420" rx="18" fill="url(#sf-zone)" stroke={B} stroke-width="1.6"/>
+  <rect x="222" y="30" width="546" height="34" rx="18" fill={B} fill-opacity=".9"/>
+  <rect x="222" y="48" width="546" height="16" fill={B} fill-opacity=".9"/>
+  <g transform="translate(240 41)" fill="none" stroke="#fff" stroke-width="1.6"><rect x="0" y="5" width="12" height="9" rx="2"/><path d="M3 5V3a3 3 0 0 1 6 0v2"/></g>
+  <text x="260" y="52" fill="#fff" font-size="12.5" font-weight="700" letter-spacing="1.4">KAIZEN BLUE SERVER</text>
+  <text x="750" y="52" fill="#d6e5f7" font-size="12" text-anchor="end">Your original document stays here</text>
+
+  {server.map(n => (
+    <g>
+      <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="12" fill={S} stroke={n.accent} stroke-opacity=".55"/>
+      <circle cx={n.x + 22} cy={n.y + 24} r="12" fill={n.accent}/>
+      <text x={n.x + 22} y={n.y + 28.5} fill="#fff" font-size="12" font-weight="700" text-anchor="middle">{n.n}</text>
+      <text x={n.x + 42} y={n.y + 29} fill={T} font-size="13.6" font-weight="650">{n.title}</text>
+      {n.lines.map((l, i) => <text x={n.x + 16} y={n.y + 62 + i * 17} fill={M} font-size="11.8">{l}</text>)}
+    </g>
+  ))}
+
+  <!-- 1: You -->
+  <rect x="20" y="150" width="172" height="170" rx="14" fill={S2} stroke="rgba(122,156,224,.28)"/>
+  <circle cx="42" cy="174" r="12" fill={B}/><text x="42" y="178.5" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">1</text>
+  <text x="62" y="179" fill={T} font-size="14.5" font-weight="650">You upload</text>
+  <g transform="translate(78 204)" fill="none" stroke={BB} stroke-width="1.8"><path d="M6 0h20l10 10v34H6z"/><path d="M26 0v10h10"/><path d="M13 22h16M13 29h16M13 36h10"/></g>
+  <text x="36" y="274" fill={M} font-size="12.3">PDF over HTTPS (TLS)</text>
+  <text x="36" y="291" fill={M} font-size="12.3">Accept the terms</text>
+  <text x="36" y="308" fill={D} font-size="11.5">from your browser</text>
+
+  <!-- 4: AI -->
+  <rect x="808" y="150" width="172" height="170" rx="14" fill={S2} stroke={A} stroke-opacity=".6" stroke-dasharray="5 4"/>
+  <circle cx="830" cy="174" r="12" fill={A}/><text x="830" y="178.5" fill="#1b1305" font-size="12" font-weight="700" text-anchor="middle">4</text>
+  <text x="850" y="179" fill={T} font-size="14.5" font-weight="650">AI analysis</text>
+  <text x="824" y="206" fill={M} font-size="12.3">Sees redacted text only:</text>
+  <text x="824" y="223" fill={M} font-size="12.3">amounts, dates, clauses.</text>
+  <text x="824" y="246" fill={M} font-size="12.3">Anthropic Claude API,</text>
+  <text x="824" y="263" fill={M} font-size="12.3">commercial terms that</text>
+  <text x="824" y="280" fill={M} font-size="12.3">exclude training.</text>
+  <text x="824" y="305" fill={D} font-size="11.5">No file, no names, no map</text>
+
+  <!-- arrows -->
+  <path d="M192 196 C215 196 222 137 248 137" fill="none" stroke={BB} stroke-width="2" marker-end="url(#sf-ar)"/>
+  <text x="106" y="138" fill={BB} font-size="11.5" font-weight="600" text-anchor="middle">upload over TLS ↓</text>
+  <path d="M480 137H506" stroke={BB} stroke-width="2" marker-end="url(#sf-ar)"/>
+  <path d="M740 137 C776 137 784 200 806 200" fill="none" stroke={G} stroke-width="2" marker-end="url(#sf-arg)"/>
+  <text x="894" y="138" fill={G} font-size="11.5" font-weight="700" text-anchor="middle">redacted text only ↓</text>
+  <path d="M806 276 C784 276 776 309 742 309" fill="none" stroke={BB} stroke-width="2" marker-end="url(#sf-ar)"/>
+  <text x="894" y="340" fill={BB} font-size="11.5" font-weight="600" text-anchor="middle">↑ findings, still tokenised</text>
+  <path d="M510 309H484" stroke={BB} stroke-width="2" marker-end="url(#sf-ar)"/>
+  <path d="M250 309 C222 309 215 276 194 276" fill="none" stroke={BB} stroke-width="2" marker-end="url(#sf-ar)"/>
+  <text x="106" y="340" fill={BB} font-size="11.5" font-weight="600" text-anchor="middle">download ↑</text>
+
+  <!-- retention strip -->
+  <rect x="250" y="390" width="490" height="42" rx="10" fill={S} stroke="rgba(122,156,224,.28)"/>
+  <g transform="translate(268 400)" fill="none" stroke={A} stroke-width="1.6"><path d="M0 4h18M6 4V1h6v3M2 4l1.5 17h11L16 4"/><path d="M7 9v8M11 9v8"/></g>
+  <text x="298" y="416" fill={T} font-size="13" font-weight="600">Everything deleted after 30 days</text>
+  <text x="522" y="416" fill={M} font-size="12.3">or sooner on request</text>
+</svg>
+<figcaption id="sf-cap">Example: <code>Jane Example, CFO</code> becomes <code>[PERSON_1], CFO</code> before analysis. <code>USD 486,000</code> and <code>31 March 2027</code> stay, because the analysis needs them.</figcaption>
+</figure>
+)}
+
+<figure class={`sf sf--compact ${compact ? "sf--only" : ""}`} aria-label="How your contract is protected">
+<svg viewBox="0 0 360 392" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>How your contract is protected</title>
+  <defs><marker id="sfc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill={BB}/></marker></defs>
+  {[[0, "Upload: stays on our server"], [252, "Back on our server"]].map(([y, t]) => (
+    <g transform={`translate(0 ${y})`}>
+      <rect x="1" y="1" width="358" height="138" rx="14" fill={B} fill-opacity=".1" stroke={B} stroke-width="1.3"/>
+      <text x="16" y="22" fill={BB} font-size="10.5" font-weight="700" letter-spacing="1.1">{t.toUpperCase()}</text>
+    </g>))}
+  {[
+    [38, "1", "Upload over TLS", "Original PDF stored encrypted, never sent on", B, "#fff"],
+    [86, "2", "Identifiers stripped on arrival", "Parties, people, contacts, IDs become tokens", G, "#fff"],
+    [166, "3", "AI analyses redacted text only", "Claude API, commercial terms exclude training", A, "#1b1305"],
+    [290, "4", "Names put back only for you", "In your own report and workbook", G, "#fff"],
+    [338, "5", "Deleted after 30 days", "Or sooner on request", B, "#fff"],
+  ].map(([y, n, t, sub, c, tc]) => (
+    <g transform={`translate(0 ${y})`}>
+      <circle cx="30" cy="16" r="12" fill={c}/>
+      <text x="30" y="20.5" fill={tc} font-size="11.5" font-weight="700" text-anchor="middle">{n}</text>
+      <text x="52" y="14" fill={T} font-size="13.5" font-weight="650">{t}</text>
+      <text x="52" y="31" fill={M} font-size="11.8">{sub}</text>
+    </g>))}
+  <rect x="1" y="156" width="358" height="58" rx="14" fill="none" stroke={A} stroke-opacity=".6" stroke-dasharray="5 4"/>
+  <path d="M30 140V160" stroke={BB} stroke-width="1.6" marker-end="url(#sfc-a)"/>
+  <path d="M30 214V250" stroke={BB} stroke-width="1.6" marker-end="url(#sfc-a)"/>
+  <text x="44" y="150" fill={G} font-size="10.5" font-weight="600">redacted text only</text>
+  <text x="44" y="238" fill={BB} font-size="10.5" font-weight="600">findings, still tokenised</text>
+</svg>
+</figure>
+
+<style>
+.sf{margin:0}
+.sf svg{width:100%;height:auto;display:block;font-family:var(--font-sans)}
+.sf figcaption{margin-top:14px;color:var(--text-muted);font-size:.92rem;text-align:center}
+.sf code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:.1em .45em;color:var(--text)}
+.sf--compact{display:none;max-width:380px}
+.sf--compact.sf--only{display:block}
+@media(max-width:720px){.sf--full{display:none}.sf--compact{display:block}}
+</style>

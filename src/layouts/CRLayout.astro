@@ -1,0 +1,48 @@
+---
+import Base from "./Base.astro";
+const { title = "Contract Remediation — Kaizen Blue", description = "Find value leakage and risk in your software & services contracts. Free beta." } = Astro.props;
+const base = "/contract-remediation";
+---
+<Base title={title} description={description}>
+<script is:inline>window.KZB_API = window.KZB_API || (location.port === "4321" ? "http://127.0.0.1:8787" : "/api/cr");</script>
+<div class="cr">
+<div class="cr-sub"><div class="wrap cr-sub__in">
+  <a href={`${base}/`} class="cr-sub__name">Contract Remediation <span class="pill">Free beta</span></a>
+  <nav class="cr-sub__links"><a href={`${base}/#how`}>How it works</a><a href={`${base}/#report`}>What you get</a><a href={`${base}/#security`}>Security</a><a href={`${base}/#faq`}>FAQ</a><a href={`${base}/status/`}>Check a report</a>
+  <a class="btn btn--primary btn--sm" href={`${base}/upload/`}>Upload a contract</a></nav>
+</div></div>
+<slot />
+<div class="wrap cr-legal"><a href={`${base}/terms/`}>Terms</a> · <a href={`${base}/privacy/`}>Privacy &amp; data processing</a> · <a href={`${base}/status/`}>Check a report</a></div>
+</div>
+</Base>
+<style is:global>
+:root{--green:#3fb984;--amber:#e3a33b;--red:#e2605a}
+.cr-sub{border-bottom:1px solid var(--border);background:rgba(10,15,28,.6)}
+.cr-sub__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;flex-wrap:wrap}
+.cr-sub__name{color:var(--text);font-weight:600;font-size:.95rem}
+.cr-sub__links{display:flex;gap:22px;align-items:center;font-size:.9rem}.cr-sub__links a:not(.btn){color:var(--text-muted)}.cr-sub__links a:not(.btn):hover{color:#fff}
+@media(max-width:760px){.cr-sub__links a:not(.btn){display:none}}
+.cr-legal{padding:28px 24px;font-size:.88rem;color:var(--text-dim)}.cr-legal a{color:var(--text-muted)}
+.cr p,.cr ul,.cr ol{margin:0 0 1em}.cr ul,.cr ol{padding-left:1.3em}.cr h2,.cr h3{margin-bottom:.5em}
+.cr input[type=checkbox]{width:auto}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-size:.97rem;font-weight:560;padding:.78em 1.4em;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .18s,border-color .18s;white-space:nowrap;font-family:inherit}
+.btn--primary{background:linear-gradient(180deg,var(--blue),var(--blue-deep));color:#fff;box-shadow:0 8px 28px -10px var(--glow)}
+.btn--primary:hover{background:linear-gradient(180deg,var(--blue-bright),var(--blue));color:#fff}
+.btn--ghost{background:var(--surface-2);border-color:var(--border-strong);color:var(--text)}.btn--ghost:hover{border-color:var(--blue)}
+.btn--lg{font-size:1.02rem;padding:.92em 1.7em}.btn--sm{padding:.5em 1em;font-size:.88rem}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-bright)}
+.h-display{font-size:clamp(2.4rem,6.5vw,4.2rem);font-weight:680;letter-spacing:-.035em;line-height:1.04;margin:.3em 0}
+.h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:650;letter-spacing:-.025em;line-height:1.12;margin:.3em 0 .5em}
+.h3{font-size:1.15rem;font-weight:620;margin:.2em 0 .4em}
+.lead{font-size:1.15rem;color:var(--text-muted);max-width:60ch}.muted{color:var(--text-muted)}.dim{color:var(--text-dim)}
+.accent{color:var(--blue-bright)}
+.cr section{padding:96px 0;border-top:1px solid var(--border)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pill{display:inline-block;font-size:.75rem;padding:.2em .7em;border-radius:99px;border:1px solid var(--border-strong);color:var(--text-muted)}
+.prose{max-width:760px}.prose h2{font-size:1.3rem;margin-top:2em}.prose p,.prose li{color:#c9d1e3}
+.draft{background:rgba(227,163,59,.12);border:1px solid var(--amber);color:#f3cf8f;border-radius:10px;padding:14px 18px;font-weight:600}
+input,select,textarea{width:100%;background:var(--bg-2);border:1px solid var(--border-strong);color:var(--text);border-radius:10px;padding:.8em 1em;font:inherit}
+input:focus{outline:none;border-color:var(--blue-bright);box-shadow:0 0 0 3px rgba(61,134,214,.2)}
+label{font-size:.9rem;color:var(--text-muted);display:block;margin-bottom:6px}
+</style>

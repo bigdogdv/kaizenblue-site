@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/CRLayout.astro";
+import SecureFlow from "../../components/SecureFlow.astro";
+// Set PUBLIC_TURNSTILE_SITEKEY at build time to enable Cloudflare Turnstile.
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || "";
+---
+<Base title="Upload a contract — Kaizen Blue Contract Remediation">
+<section style="border-top:0;padding-top:72px"><div class="wrap grid g2" style="gap:56px;align-items:start">
+  <div>
+    <span class="eyebrow">Free beta</span>
+    <h1 class="h2" style="font-size:clamp(2rem,4.4vw,3rem)">Analyse a contract</h1>
+    <p class="lead">One agreement per upload. Include order forms or amendments in the same PDF if they belong to the same deal.</p>
+    <ul class="muted" style="padding-left:1.1em;font-size:.95rem">
+      <li>PDF only, up to 20 MB, text-based (scanned images may fail).</li>
+      <li>Identifying details are stripped on our server the moment your file arrives. The AI sees only the redacted text.</li>
+      <li>Report available via your private reference, then deleted after 30 days.</li>
+    </ul>
+    <div class="card" style="margin-top:22px;padding:20px 18px">
+      <div class="eyebrow" style="margin-bottom:12px">How your contract is protected</div>
+      <SecureFlow compact />
+      <p class="dim" style="font-size:.82rem;margin:12px 0 0">Automated redaction can miss an unusual identifier. See the <a href="/contract-remediation/privacy/" target="_blank">Privacy notice</a>.</p>
+    </div>
+  </div>
+  <div class="card">
+    <form id="f" novalidate>
+      <div class="grid" style="gap:16px">
+        <div><label for="name">Full name</label><input id="name" name="name" required maxlength="120" autocomplete="name" /></div>
+        <div><label for="email">Work email</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
+        <div><label for="company">Company</label><input id="company" name="company" required maxlength="160" autocomplete="organization" /></div>
+        <div><label for="file">Contract (PDF, max 20 MB)</label><input id="file" name="file" type="file" accept="application/pdf,.pdf" required /></div>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+        <label style="display:flex;gap:10px;align-items:flex-start;color:var(--text)"><input id="tc" name="accept_terms" type="checkbox" required style="width:auto;margin-top:4px" />
+          <span style="font-size:.9rem">I accept the <a href="/contract-remediation/terms/" target="_blank">Terms &amp; Conditions</a> and <a href="/contract-remediation/privacy/" target="_blank">Privacy &amp; Data Processing notice</a>, and I confirm I am authorised to share this document for analysis.</span></label>
+        <div id="ts" class="cf-turnstile" data-sitekey={sitekey} data-theme="dark"></div>
+        <button class="btn btn--primary btn--lg" id="go" type="submit">Analyse contract <span class="arrow">→</span></button>
+        <p id="err" style="color:var(--red);margin:0;min-height:1.2em;font-size:.92rem"></p>
+      </div>
+    </form>
+    <div id="done" hidden>
+      <span class="eyebrow">Received</span>
+      <h2 class="h3" style="font-size:1.5rem">Your contract is in the queue.</h2>
+      <p class="muted" id="idr" hidden></p>
+      <p class="muted">Keep this reference. It's the only way to retrieve your report.</p>
+      <div style="font-family:var(--font-mono);background:var(--bg-2);border:1px solid var(--border-strong);border-radius:10px;padding:14px;word-break:break-all" id="ref"></div>
+      <p style="margin-top:20px"><a class="btn btn--primary" id="statuslink" href="#">Track status →</a></p>
+    </div>
+  </div>
+</div></section>
+{sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script is:inline>
+const f=document.getElementById("f"),err=document.getElementById("err"),go=document.getElementById("go");
+f.addEventListener("submit",async e=>{
+  e.preventDefault();err.textContent="";
+  const file=f.file.files[0];
+  if(!f.name.value.trim()||!f.company.value.trim())return err.textContent="Please fill in name and company.";
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value))return err.textContent="Please enter a valid work email.";
+  if(!file)return err.textContent="Please choose a PDF.";
+  if(!/\.pdf$/i.test(file.name))return err.textContent="PDF files only.";
+  if(file.size>20*1024*1024)return err.textContent="File is larger than 20 MB.";
+  if(!f.accept_terms.checked)return err.textContent="Please accept the Terms and Privacy notice.";
+  const fd=new FormData(f);fd.set("accept_terms","true");
+  const t=document.querySelector('[name="cf-turnstile-response"]');if(t)fd.set("turnstile_token",t.value);
+  go.disabled=true;go.textContent="Uploading…";
+  try{
+    const r=await fetch(window.KZB_API+"/jobs",{method:"POST",body:fd});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.detail||("Upload failed ("+r.status+")"));
+    f.hidden=true;document.getElementById("done").hidden=false;
+    document.getElementById("ref").textContent=j.reference;
+    if(j.identifiers_removed!=null){const e=document.getElementById("idr");e.hidden=false;e.innerHTML=`<b style="color:var(--green)">${j.identifiers_removed} identifiers removed</b> on our server before analysis.`;}
+    document.getElementById("statuslink").href="/contract-remediation/status/?ref="+encodeURIComponent(j.reference);
+  }catch(x){err.textContent=x.message;go.disabled=false;go.textContent="Analyse contract →";}
+});
+</script>
+</Base>

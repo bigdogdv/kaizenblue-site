@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/CRLayout.astro";
+---
+<Base title="Privacy & Data Processing (DRAFT) — Kaizen Blue Contract Remediation">
+<section style="border-top:0;padding-top:64px"><div class="wrap prose">
+<p class="draft">DRAFT — requires legal review. Not in force. Check against the Singapore PDPA and, for EU/UK uploaders, the GDPR/UK GDPR before publishing.</p>
+<h1 class="h2">Privacy &amp; Data Processing Notice</h1>
+<p class="dim">Version 0.2 draft · last updated 30 November 2026</p>
+<h2>1. Controller</h2><p>Kaizen Blue Pte Ltd (Singapore) is responsible for personal data collected through the Contract Remediation Service. Contact: [TBC: privacy@kaizenblue.io / DPO name].</p>
+<h2>2. What we collect</h2><ul><li><b>Account details you enter:</b> name, work email, company.</li><li><b>Your uploaded document</b> and any personal data it contains (e.g. signatory names, contact details).</li><li><b>Technical data:</b> IP address, timestamps and bot-protection signals, used for security and rate limiting.</li></ul>
+<h2>3. Why we use it</h2><ul><li>To produce and deliver your report (performance of the service you requested).</li><li>To prevent abuse and keep the Service secure (legitimate interests).</li><li>To contact you about your report or, with your consent, about related Kaizen Blue services.</li></ul>
+<h2>4. How processing works</h2><ol>
+<li><b>Upload.</b> Your PDF is sent to our server over TLS.</li>
+<li><b>Redaction on arrival.</b> Before the job is queued, our server extracts the text in memory and replaces identifying details with tokens (for example <code>[PARTY_1]</code>, <code>[PERSON_2]</code>): company and party names, names of people (including signatories and notice contacts), email addresses, web addresses, phone numbers, postal addresses, bank, IBAN, account, SWIFT and sort-code details, and company registration and tax IDs. Amounts, dates, percentages and clause wording are kept, because the analysis depends on them.</li>
+<li><b>Storage.</b> The original PDF is stored only in encrypted form (encryption at rest). It is kept so we can show findings against the original if you raise a support request, and for no other purpose. The table linking tokens to real values (the "token map") is also stored encrypted. Neither ever leaves our server.</li>
+<li><b>Local name check.</b> Where available, a second check runs on our own server using a locally hosted language model. It looks for person or company names the first pass missed and tokenises them too. This model runs on our infrastructure and sends nothing to any third party.</li>
+<li><b>AI analysis.</b> Only the redacted text is sent to our AI subprocessor (section 5). The subprocessor does not receive your file, your contact details or the token map. We keep a copy of the exact redacted text sent, for audit, with your job.</li>
+<li><b>Delivery.</b> Your report (PDF) and Contract Owner Workbook (.xlsx) are generated on our server. Real names are put back from the token map only in these two deliverables, which are available only through your private reference token.</li>
+<li><b>Redaction summary.</b> Your status page shows how many identifiers of each type were removed before analysis.</li>
+</ol><p>Redaction is automated and may not catch every identifier, for example a name written in an unusual form. Don't upload documents you are not permitted to share, in redacted form, with the subprocessors below.</p>
+<h2>5. Subprocessors</h2><ul><li><b>Anthropic PBC</b> (USA): AI model processing of redacted contract text via the commercial API. We use Anthropic under commercial terms that exclude training models on our inputs. Anthropic receives redacted text only. [TBC: owner to verify the current Anthropic commercial terms, data-retention period and DPA before launch.]</li><li><b>Cloudflare, Inc.</b> (global): website hosting, TLS, bot protection (Turnstile) and secure tunnelling.</li><li>[TBC: hosting provider for the analysis API, if not Kaizen Blue's own infrastructure.]</li></ul>
+<h2>6. International transfers</h2><p>Redacted text (not your original document) may be processed in the United States. We rely on contractual safeguards with subprocessors consistent with the PDPA Transfer Limitation Obligation [TBC: plus SCCs for EU/UK data].</p>
+<h2>7. Retention &amp; deletion</h2><p>The encrypted original, the redacted text (including the audit copy of what was sent for analysis), the encrypted token map, the analysis output, reports and workbooks (including any completed workbook you upload back) are deleted automatically <b>30 days</b> after upload. You can delete them earlier at any time with your reference token. Contact details are kept for up to 12 months for support and abuse prevention unless you ask us to delete them sooner. To request deletion at any time, email [TBC] with your reference token.</p>
+<h2>8. Security</h2><p>Encryption in transit (TLS), encryption at rest for the original document and the token map, job files readable only by the service account, least-privilege access, no human review except to resolve a support request you raise, and rate limiting.</p>
+<h2>9. Your rights</h2><p>You may request access to, correction of, or deletion of your personal data, and withdraw consent to marketing, by contacting us. You may also complain to Singapore's Personal Data Protection Commission or your local data protection authority.</p>
+<h2>10. Changes</h2><p>We will post updates on this page with a new version date.</p>
+</div></section>
+</Base>

@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/CRLayout.astro";
+---
+<Base title="Report status — Kaizen Blue Contract Remediation">
+<section style="border-top:0;padding-top:72px"><div class="wrap" style="max-width:720px">
+  <span class="eyebrow">Report status</span>
+  <h1 class="h2">Check your report</h1>
+  <form id="q" style="display:flex;gap:10px"><input id="r" placeholder="Paste your reference token" /><button class="btn btn--primary">Check</button></form>
+  <div id="out" class="card" style="margin-top:24px" hidden></div>
+</div></section>
+<script is:inline>
+const out=document.getElementById("out"),inp=document.getElementById("r");
+const LABEL={queued:"Queued",processing:"Analysing",done:"Ready",failed:"Failed"};
+let timer;
+async function check(ref){
+  clearTimeout(timer);out.hidden=false;
+  try{
+    const r=await fetch(window.KZB_API+"/jobs/"+encodeURIComponent(ref));
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.detail||"Not found");
+    let h=`<div class="pill">${LABEL[j.status]||j.status}</div><h2 class="h3" style="margin-top:12px">${j.filename}</h2><p class="muted">Submitted ${new Date(j.created).toLocaleString()} · deleted after ${new Date(j.expires).toLocaleDateString()}</p>`;
+    if(j.redaction&&j.redaction.total!=null){
+      const parts=Object.entries(j.redaction.by_type||{}).map(([k,n])=>`${n} ${(j.redaction.labels||{})[k]||k.toLowerCase()}`).join(" · ");
+      h+=`<div style="display:flex;gap:14px;align-items:center;background:rgba(63,185,132,.08);border:1px solid rgba(63,185,132,.35);border-radius:12px;padding:14px 16px;margin:4px 0 18px"><svg width="28" height="28" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="#3fb984" stroke-width="1.8" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>${j.redaction.total} identifiers removed before analysis</b><div class="muted" style="font-size:.86rem">${parts}. Stripped on our server; the AI saw only the redacted text.</div></div></div>`;
+    }
+    if(j.status==="done"){
+      const base=`${window.KZB_API}/jobs/${encodeURIComponent(ref)}`;
+      h+=`<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--primary" href="${base}/report">Download report (PDF) →</a>`;
+      if(j.workbook_ready) h+=`<a class="btn btn--ghost" href="${base}/workbook">Owner Workbook (.xlsx) →</a>`;
+      h+=`</div>`;
+      if(j.workbook_ready) h+=`<div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line,#26324a)"><h3 class="h3" style="margin:0 0 6px">Return the completed workbook</h3><p class="muted" style="margin:0 0 10px">Fill in the amber cells, then upload the .xlsx here (max 5 MB). ${j.workbook_returned?`<b>Received ${new Date(j.workbook_returned).toLocaleString()}.</b> Uploading again replaces it.`:""}</p><form id="wb" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input type="file" id="wbf" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required /><button class="btn btn--ghost">Upload workbook</button><span id="wbm" class="muted"></span></form></div>`;
+    }
+    else if(j.status==="failed") h+=`<p style="color:var(--red)">${j.message||"Analysis failed."}</p>`;
+    else {h+=`<p class="muted">This page refreshes automatically. Typical time: a few minutes.</p>`;timer=setTimeout(()=>check(ref),8000);}
+    out.innerHTML=h;
+    const wb=document.getElementById("wb");
+    if(wb) wb.addEventListener("submit",async e=>{e.preventDefault();const f=document.getElementById("wbf").files[0],m=document.getElementById("wbm");
+      if(!f)return; if(!/\.xlsx$/i.test(f.name)){m.textContent="Excel .xlsx files only";return;} if(f.size>5*1024*1024){m.textContent="Max 5 MB";return;}
+      const fd=new FormData();fd.append("file",f);m.textContent="Uploading…";
+      try{const r=await fetch(window.KZB_API+"/jobs/"+encodeURIComponent(ref)+"/workbook",{method:"POST",body:fd});const j2=await r.json();if(!r.ok)throw new Error(j2.detail||"Upload failed");check(ref);}catch(err){m.textContent=err.message;}});
+  }catch(e){out.innerHTML=`<p style="color:var(--red)">${e.message}</p>`;}
+}
+document.getElementById("q").addEventListener("submit",e=>{e.preventDefault();const v=inp.value.trim();if(v){history.replaceState(null,"","?ref="+encodeURIComponent(v));check(v);}});
+const p=new URLSearchParams(location.search).get("ref");if(p){inp.value=p;check(p);}
+</script>
+</Base>

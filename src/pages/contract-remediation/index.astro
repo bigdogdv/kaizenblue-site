@@ -1,0 +1,116 @@
+---
+import Base from "../../layouts/CRLayout.astro";
+import SecureFlow from "../../components/SecureFlow.astro";
+const steps = [
+  ["01","Upload","Drop in a software, SaaS, licence or managed-services agreement (PDF). Accept the terms and you're done."],
+  ["02","Redact","The moment your file arrives, party names, people, contact details, addresses and bank or company IDs are stripped on our server. The AI sees only the redacted text."],
+  ["03","Analyse","A procurement-grade review extracts commercials, renewal mechanics, exit rights and price levers, every fact tied to its clause."],
+  ["04","Act","Download a board-ready report plus a Contract Owner Workbook (.xlsx) to collect the usage facts only your team knows."],
+];
+const finds = [
+  ["Value leakage","Uplifts and indexation, unused minimums, shelfware, bundled fees and prices nobody has market-tested."],
+  ["Renewal readiness","Term end, notice windows and auto-renewal traps, with deadlines computed, not eyeballed."],
+  ["Risk exposure","Asymmetric obligations, weak SLA credits, liability caps, audit rights and exit costs."],
+  ["Remediation actions","Pointed challenge questions and the data you need from the vendor and the business owner to act."],
+];
+const faq = [
+  ["Is it really free?","Yes. During the beta the service is free with no per-user cap. We apply a fair-use limit only to stop automated abuse."],
+  ["What contracts work best?","Software, SaaS, licensing, cloud, telecoms and IT/managed-services agreements, plus their order forms and amendments. Text-based PDFs up to 20 MB."],
+  ["Is this legal advice?","No. It's a commercial and procurement analysis to support your own decisions. For legal questions, consult qualified counsel."],
+  ["Who sees my contract?","An automated pipeline only. The original stays on our server, stored encrypted. Identifying details are stripped on arrival, and only the redacted text is sent to the AI model (Anthropic). Kaizen Blue staff don't read your upload unless you ask for support."],
+  ["How long is data kept?","Uploads, reports and workbooks are deleted automatically after 30 days, or earlier on request. See the Privacy & Data Processing notice."],
+  ["How fast is the report?","Usually within minutes. You get a reference token on upload and can check status and download the report and workbook at any time."],
+  ["Can you help us act on it?","Yes. Kaizen Blue runs contract remediation and renegotiation programmes. Reply from the report page or talk to us."],
+];
+---
+<Base>
+<section style="border-top:0;padding-top:110px;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:-200px 0 auto 0;height:620px;background:radial-gradient(600px 300px at 70% 30%,rgba(13,96,186,.35),transparent 70%);pointer-events:none"></div>
+  <div class="wrap" style="position:relative">
+    <span class="eyebrow">Contract Remediation · Free beta</span>
+    <h1 class="h-display">Your contracts are leaking value.<br/><span class="accent">Find out where.</span></h1>
+    <p class="lead">Upload a software or services agreement and get a procurement-grade review: hidden cost drivers, renewal deadlines, exit options and the exact questions to put to your vendor. In minutes, not weeks.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px">
+      <a class="btn btn--primary btn--lg" href="/contract-remediation/upload/">Analyse a contract free <span class="arrow">→</span></a>
+      <a class="btn btn--ghost btn--lg" href="#report">See a sample report</a>
+    </div>
+    <div class="grid g4" style="margin-top:72px">
+      <div><div class="h2" style="margin:0">4</div><div class="dim">headline exposure metrics per contract</div></div>
+      <div><div class="h2" style="margin:0">100%</div><div class="dim">of findings cited to a clause</div></div>
+      <div><div class="h2" style="margin:0">Redacted</div><div class="dim">before any AI model reads it</div></div>
+      <div><div class="h2" style="margin:0">30 days</div><div class="dim">then auto-deleted</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="value"><div class="wrap">
+  <span class="eyebrow">What we find</span>
+  <h2 class="h2">The money is in the clauses nobody re-reads.</h2>
+  <p class="lead">Most technology spend renews on autopilot. Our review reads each agreement the way a seasoned negotiator would, then hands your contract owner the ammunition.</p>
+  <div class="grid g2" style="margin-top:36px">{finds.map(([t,d])=> <div class="card"><h3 class="h3">{t}</h3><p class="muted" style="margin:0">{d}</p></div>)}</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <span class="eyebrow">How it works</span>
+  <h2 class="h2">Four steps. No sales call required.</h2>
+  <div class="grid g4" style="margin-top:36px">{steps.map(([n,t,d])=> <div class="card"><div class="eyebrow">{n}</div><h3 class="h3">{t}</h3><p class="muted" style="margin:0;font-size:.95rem">{d}</p></div>)}</div>
+</div></section>
+
+<section id="report"><div class="wrap grid g2" style="align-items:center;gap:48px">
+  <div>
+    <span class="eyebrow">What you get</span>
+    <h2 class="h2">A report your CFO will read, and a workbook your contract owner can fill in.</h2>
+    <ul class="muted" style="padding-left:1.1em">
+      <li><b style="color:var(--text)">Executive overview</b>: annual cost, term end, exit notice, minimum commitment.</li>
+      <li><b style="color:var(--text)">Renewal & exit timeline</b> with machine-verified notice deadlines.</li>
+      <li><b style="color:var(--text)">Price levers</b> rated by the strength of evidence in the text.</li>
+      <li><b style="color:var(--text)">Remediation actions</b>: prioritised challenge questions for the vendor and the owner.</li>
+      <li><b style="color:var(--text)">Worth noting</b>: the one clause an expert would flag first.</li>
+      <li><b style="color:var(--text)">Contract Owner Workbook (.xlsx)</b>: a fact sheet pre-filled from the contract with challenge questions, a 1–5 leverage questionnaire with contract-based scores pre-filled, live score formulas and a data-request list. Fill in the amber cells and upload it back on your status page.</li>
+    </ul>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;box-shadow:0 30px 80px -30px var(--glow)">
+    <div style="background:#fff;color:#1b2333;padding:26px 28px;font-size:.86rem">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0d60ba;letter-spacing:.08em;font-size:.72rem">KAIZEN BLUE · CONTRACT REVIEW</b><span style="color:#8a93a6;font-size:.72rem">SAMPLE</span></div>
+      <div style="font-size:1.25rem;font-weight:700;margin:8px 0 2px">Acme Cloud — Enterprise SaaS Renewal</div>
+      <div style="color:#5b6477">3-year subscription · 1,200 named users</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0">
+        {[["Annual cost","USD 486k"],["Term end","31 Mar 2027"],["Exit notice","90 days"],["Min commit","USD 1.2M"]].map(([l,v])=><div style="background:#f1f5fb;border-radius:8px;padding:10px"><div style="font-size:.66rem;color:#5b6477;text-transform:uppercase">{l}</div><div style="font-weight:700">{v}</div></div>)}
+      </div>
+      <div style="background:#fff7e8;border-left:3px solid #e3a33b;padding:9px 12px;border-radius:4px;margin-bottom:12px"><b>Notice deadline: 31 Dec 2026.</b> Auto-renews for 12 months at +7% unless notified.</div>
+      {[["Uncapped annual uplift","#3fb984","Reduction signal"],["Named-user true-up","#e3a33b","Needs usage data"],["Premium support bundle","#3fb984","Reduction signal"],["Termination for convenience","#9aa4bd","None identified"]].map(([a,c,s])=><div style="display:flex;justify-content:space-between;border-top:1px solid #e7ecf4;padding:7px 0"><span>{a}</span><span style={`color:${c};font-weight:600`}>● {s}</span></div>)}
+    </div>
+    <div style="background:#f7f9fc;color:#1b2333;padding:18px 28px 22px;font-size:.8rem;border-top:4px solid #0d60ba">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0d60ba;letter-spacing:.08em;font-size:.7rem">+ CONTRACT OWNER WORKBOOK · XLSX</b><span style="color:#8a93a6;font-size:.7rem">SAMPLE</span></div>
+      <div style="display:flex;gap:4px;margin:10px 0 8px;flex-wrap:wrap">{["Instructions","Fact Sheet & Challenges","Questionnaire","Scores","Data Requests"].map((t,i)=><span style={`font-size:.66rem;padding:3px 7px;border-radius:4px;${i===2?"background:#0d60ba;color:#fff":"background:#e7ecf4;color:#44505f"}`}>{t}</span>)}</div>
+      {[["Contract auto-renews if not terminated","5","Pre-filled"],["Contract flexibility","1","Pre-filled"],["License utilisation","","Owner"],["Tool overlap","","Owner"]].map(([q,s,w])=><div style={`display:grid;grid-template-columns:1fr 34px 70px;gap:8px;padding:5px 6px;border-top:1px solid #e7ecf4;${w==="Owner"?"background:#faf1dc":""}`}><span>{q}</span><b style="text-align:center">{s||"–"}</b><span style={`font-size:.68rem;color:${w==="Owner"?"#a06a10":"#6b7280"}`}>{w}</span></div>)}
+    </div>
+  </div>
+</div></section>
+
+<section id="security"><div class="wrap">
+  <span class="eyebrow">Security & confidentiality</span>
+  <h2 class="h2">How your contract is protected.</h2>
+  <p class="lead">Your original document never leaves our server. Identifying details are stripped the moment it arrives, before any AI sees it. Only the redacted text is analysed, and names come back only in your own report and workbook.</p>
+  <div class="card" style="margin-top:32px;padding:20px 12px 22px"><SecureFlow /></div>
+  <div class="grid" style="margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+    <div class="card"><h3 class="h3">Stripped on arrival</h3><p class="muted" style="margin:0">Parties, signatories, contacts, addresses, bank details and company IDs become tokens on upload. A locally hosted model then checks for missed names. Your status page shows the count.</p></div>
+    <div class="card"><h3 class="h3">AI sees redacted text only</h3><p class="muted" style="margin:0">Anthropic's Claude API, under commercial terms that exclude training. It gets redacted text only: no file, no names, no token map. Amounts and dates stay in.</p></div>
+    <div class="card"><h3 class="h3">30-day retention</h3><p class="muted" style="margin:0">Uploads, redacted text, reports and workbooks are auto-deleted after 30 days. Ask and we delete sooner. Reports are only reachable with your private reference token.</p></div>
+    <div class="card"><h3 class="h3">Encrypted in transit and at rest</h3><p class="muted" style="margin:0">TLS for every transfer. The original PDF and the token map are stored encrypted on our server and never leave it.</p></div>
+    <div class="card"><h3 class="h3">No humans by default</h3><p class="muted" style="margin:0">The pipeline is automated. Kaizen Blue staff access a document only to resolve a support request you raise.</p></div>
+    <div class="card"><h3 class="h3">Singapore entity</h3><p class="muted" style="margin:0">Operated by Kaizen Blue Pte Ltd under Singapore law and PDPA principles.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+  <span class="eyebrow">FAQ</span><h2 class="h2">Questions, answered.</h2>
+  {faq.map(([q,a])=> <details class="card" style="margin-top:12px;padding:20px 24px"><summary style="cursor:pointer;font-weight:600">{q}</summary><p class="muted" style="margin:.8em 0 0">{a}</p></details>)}
+</div></section>
+
+<section><div class="wrap card" style="text-align:center;padding:64px 24px;background:radial-gradient(500px 200px at 50% 0,rgba(13,96,186,.3),var(--surface))">
+  <h2 class="h2">Got a renewal coming up?</h2>
+  <p class="lead" style="margin:0 auto 28px">Find the leverage before the notice window closes.</p>
+  <a class="btn btn--primary btn--lg" href="/contract-remediation/upload/">Upload a contract <span class="arrow">→</span></a>
+</div></section>
+</Base>
