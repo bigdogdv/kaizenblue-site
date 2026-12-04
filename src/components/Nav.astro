@@ -5,7 +5,8 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/what-we-do", label: "What We Do" },
   { href: "/about", label: "About" },
-  { href: "/contract-remediation", label: "Contract Remediation" },
+  { href: "/contract-remediation", label: "IT Contract Automator" },
+  { href: "https://cloudequate.com", label: "Cloud Pricing", external: true },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -27,7 +28,7 @@ const isCurrent = (href: string) =>
     <nav class="nav__menu" id="navMenu" aria-label="Main">
       <ul class="nav__links">
         {links.map((l) => (
-          <li><a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a></li>
+          <li><a href={l.href} aria-current={!l.external && isCurrent(l.href) ? "page" : undefined} {...(l.external ? { target: "_blank", rel: "noopener" } : {})}>{l.label}{l.external && <span aria-hidden="true"> &#8599;</span>}</a></li>
         ))}
       </ul>
       <div class="nav__cta"><a href="/contact" class="btn btn--primary btn--sm">Talk to us</a></div>
