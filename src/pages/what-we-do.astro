@@ -62,7 +62,18 @@ const services = [
       "Working output, handed back to your team to run",
     ],
   },
+  {
+    index: "Service 05",
+    title: "Contract Remediation",
+    body: [
+      "IT and infrastructure contract review. Find the risk, fix the terms, plan the exit.",
+      "Methodology adopted by global procurement leadership.",
+    ],
+    list: [],
+    cta: { href: "/contract-remediation", label: "Explore Contract Remediation" },
+  },
 ];
+const railLabel = (t: string) => t.replace(" and Practice Building", "");
 ---
 
 <Base
@@ -81,37 +92,41 @@ const services = [
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      {
-        services.map((s, i) => (
+  <section class="section" style="padding-top:24px">
+    <div class="wrap wwd">
+      <nav class="rail" aria-label="Services">
+        <ol>
+          {services.map((s, i) => (
+            <li><a href={`#service-0${i + 1}`} class={i === 0 ? "on" : ""}><span>0{i + 1}</span>{railLabel(s.title)}</a></li>
+          ))}
+        </ol>
+      </nav>
+      <div>
+        {services.map((s, i) => (
           <article class="service" id={`service-0${i + 1}`}>
-            <div class="service__head">
-              <span class="service__index">{s.index}</span>
-            </div>
+            <span class="service__index">{s.index}</span>
             <h2 class="h2">{s.title}</h2>
             <div class="service__body">
-              {s.body.map((para) => (
-                <p>{para}</p>
-              ))}
-              <span class="eyebrow" style="display:block;margin-top:26px">
-                What you get
-              </span>
-              <ul class="checklist">
-                {s.list.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
+              {s.body.map((para) => <p>{para}</p>)}
+            </div>
+            {s.list.length > 0 && (
+              <div class="service__get">
+                <span class="eyebrow">What you get</span>
+                <ul class="checklist">{s.list.map((item) => <li>{item}</li>)}</ul>
+              </div>
+            )}
+            <div class="service__cta">
+              <a href={s.cta?.href ?? "/contact"} class={`btn ${s.cta ? "btn--primary" : "btn--ghost"}`}>{s.cta?.label ?? "Talk to us"} <span class="arrow">&rarr;</span></a>
             </div>
           </article>
-        ))
-      }
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div class="cta-band">
+      <div class="cta-panel cta-band">
         <h2 class="h2">What's the actual problem?</h2>
         <p>
           Tell us. We'll tell you the fastest path to fixing it, what it should
@@ -124,3 +139,17 @@ const services = [
     </div>
   </section>
 </Base>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".rail a"));
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((l) => l.classList.remove("on"));
+      const a = byId.get(e.target.id);
+      if (a) { a.classList.add("on"); const ol = a.closest("ol"); if (ol && ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" }); }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll(".service").forEach((el) => io.observe(el));
+</script>

@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Enso from "../components/Enso.astro";
 
 const principles = [
   {
@@ -40,128 +41,115 @@ const principles = [
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="prose">
-        <p>
-          Top-tier firms have brilliant strategists and excellent decks. What
-          they don't have, structurally, is execution. The team that wins the
-          work isn't the team that does the work. Strategy is sold by partners,
-          delivered by analysts, and handed over months later to a separate
-          implementation firm that has to relearn the problem. The result is a
-          slow, expensive, and oddly disconnected process — and it's why so many
-          enterprise transformations underperform.
-        </p>
-        <p>
-          We do it differently. The senior who scopes the work is the senior who
-          ships it. Strategy and implementation sit in the same conversation,
-          because they aren't separate problems. The team is small by design —
-          deep expertise, no pyramid, no offshore handoff. What we recommend, we
-          build. What we build, we ship. And we stay accountable for the
-          outcome.
-        </p>
-      </div>
+  <section class="section" style="padding-top:24px">
+    <div class="wrap grid grid--2 about-intro">
+      <p>
+        Top-tier firms have brilliant strategists and excellent decks. What
+        they don't have, structurally, is execution. The team that wins the
+        work isn't the team that does the work. Strategy is sold by partners,
+        delivered by analysts, and handed over months later to a separate
+        implementation firm that has to relearn the problem. The result is a
+        slow, expensive, and oddly disconnected process — and it's why so many
+        enterprise transformations underperform.
+      </p>
+      <p>
+        We do it differently. The senior who scopes the work is the senior who
+        ships it. Strategy and implementation sit in the same conversation,
+        because they aren't separate problems. The team is small by design —
+        deep expertise, no pyramid, no offshore handoff. What we recommend, we
+        build. What we build, we ship. And we stay accountable for the
+        outcome.
+      </p>
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section section--elev">
     <div class="wrap">
-      <div class="prose">
-        <h2>How we work</h2>
-        <p>Five principles. These are the operating rules, not slogans.</p>
-        <ol>
-          {
-            principles.map((p) => (
-              <li>
-                <strong>{p.lead}</strong> {p.rest}
-              </li>
-            ))
-          }
-        </ol>
+      <div class="section-head">
+        <span class="eyebrow">Principles</span>
+        <h2 class="h2">How we work</h2>
+        <p class="muted">Five principles. These are the operating rules, not slogans.</p>
       </div>
+      <ol class="pcards">
+        {principles.map((p) => <li><strong>{p.lead}</strong>{p.rest}</li>)}
+      </ol>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="prose">
-        <h2>Why “Kaizen Blue”</h2>
-        <p>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">The name</span>
+        <h2 class="h2">Why “Kaizen Blue”</h2>
+        <p class="muted" style="margin-top:20px">
           <em>Kaizen</em> is the Japanese practice of continuous, compounding
           improvement — small, relentless, week-over-week. It's how we operate.
           Not three-year big-bang transformations that arrive late and over
           budget. Steady progress, every week measurably better than the last.
         </p>
-        <p>
+        <p class="muted" style="margin-top:14px">
           The <em>blue</em> is a nod to the SAP, Microsoft and Azure world where
           our founder built his enterprise track record.
         </p>
       </div>
+      <div class="enso-mark"><Enso lines={34} /></div>
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section section--elev">
     <div class="wrap">
-      <div class="prose">
-        <h2>Leadership</h2>
-      </div>
-      <div class="profile" style="margin-top:24px">
-        <div class="profile__frame"><img class="profile__photo" src="/images/daniel-da-vinci.jpg" alt="Daniel Da Vinci, Founder of Kaizen Blue" width="280" height="280" loading="lazy" /></div>
-        <div class="prose">
-        <h3 class="profile__name">Daniel Da Vinci</h3>
-        <p class="profile__role">Founder &amp; Director</p>
-        <p>
-          Kaizen Blue exists because of a question Daniel kept hitting from the
-          inside of the big-consultancy machine: why does it take three years
-          and a small fortune to do work that, done right, takes three months?
-        </p>
-        <p>
-          Before founding Kaizen Blue, Daniel led the global SAP Services
-          practice at SoftwareONE — a 450+ consultant operation across 27
-          countries. Over two years he drove six technology acquisitions — BNW
-          (Australia), Optimum Consulting (US), ITPC (Switzerland), ITST
-          (Brazil), SE16N (Poland), and Centiq (UK) — and integrated all of them
-          into a single global delivery practice. He also architected the
-          strategic Microsoft partnership for SAP on Azure that underpinned the
-          practice's growth.
-        </p>
-        <p>
-          Earlier, Daniel built SAP cloud transformations for Fortune 500
-          clients across APAC, EMEA, and the Americas, and held roles at SAP and
-          alongside Microsoft on enterprise programs globally.
-        </p>
-        <p>
-          He completed Harvard Business School's <em>AI for Business Leaders</em>
-          programme and runs LLMs, agentic workflows and intelligent automation
-          in production for enterprise clients. He works in the systems himself
-          — from a terminal, not a deck.
-        </p>
-        <p>He's based across Singapore and Japan.</p>
-        <p>
-          LinkedIn:
-          <a
-            href="https://www.linkedin.com/in/davincidaniel"
-            rel="noopener"
-            target="_blank">linkedin.com/in/davincidaniel</a
-          >
-        </p>
+      <div class="section-head"><span class="eyebrow">Leadership</span></div>
+      <div class="profile">
+        <div class="profile__frame">
+          <img class="profile__photo" src="/images/daniel-da-vinci-4x5.webp" alt="Daniel Da Vinci, Founder of Kaizen Blue" width="720" height="900" loading="lazy" />
+        </div>
+        <div>
+          <h2 class="h2 profile__name">Daniel Da Vinci</h2>
+          <p class="profile__role">Founder &amp; Director</p>
+          <p class="profile__summary">
+            Kaizen Blue exists because of a question Daniel kept hitting from the
+            inside of the big-consultancy machine: why does it take three years
+            and a small fortune to do work that, done right, takes three months?
+          </p>
+          <ul class="highlights">
+            <li><strong>SoftwareONE · global SAP Services practice</strong>Led a 450+ consultant operation across 27 countries.</li>
+            <li><strong>Six technology acquisitions</strong>BNW (Australia), Optimum Consulting (US), ITPC (Switzerland), ITST (Brazil), SE16N (Poland) and Centiq (UK), integrated into a single global delivery practice.</li>
+            <li><strong>Microsoft partnership for SAP on Azure</strong>Architected the strategic partnership that underpinned the practice's growth.</li>
+            <li><strong>Harvard Business School</strong>Completed the <em>AI for Business Leaders</em> programme.</li>
+          </ul>
+          <div class="profile__body">
+            <p>
+              Earlier, Daniel built SAP cloud transformations for Fortune 500
+              clients across APAC, EMEA, and the Americas, and held roles at SAP and
+              alongside Microsoft on enterprise programs globally. Today he runs
+              LLMs, agentic workflows and intelligent automation in production for
+              enterprise clients. He works in the systems himself — from a
+              terminal, not a deck. He's based across Singapore and Japan.
+            </p>
+            <p>
+              <a href="https://www.linkedin.com/in/davincidaniel" rel="noopener" target="_blank">linkedin.com/in/davincidaniel &rarr;</a>
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section">
     <div class="wrap">
-      <div class="cta-band">
+      <div class="cta-panel cta-band">
         <h2 class="h2">Want to put that experience to work?</h2>
         <p>
           No pitch decks, no qualifying call. Just a conversation with the
           person who'll lead the engagement.
         </p>
-        <a href="/contact" class="btn btn--primary btn--lg">
-          Get in touch <span class="arrow">&rarr;</span>
-        </a>
+        <a href="/contact" class="btn btn--primary btn--lg">Get in touch <span class="arrow">&rarr;</span></a>
       </div>
     </div>
   </section>
 </Base>
+<style>
+  .about-intro { gap: clamp(24px, 4vw, 56px); }
+  .about-intro p { color: var(--text-2); font-size: 18px; line-height: 30px; }
+  @media (max-width: 760px) { .about-intro p { font-size: 16px; line-height: 26px; } }
+</style>

@@ -13,10 +13,11 @@ import Base from "../layouts/Base.astro";
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
+  <section class="section" style="padding-top:16px">
+    <div class="wrap doc">
+      <nav class="toc" aria-label="On this page"><span class="eyebrow" style="margin-bottom:12px;display:block">On this page</span><ol><li><a href="#purpose-and-scope">Purpose and scope</a></li><li><a href="#our-commitments">Our commitments</a></li><li><a href="#how-we-use-ai">How we use AI</a></li><li><a href="#client-confidential-information">Client confidential information</a></li><li><a href="#human-oversight">Human oversight</a></li><li><a href="#data-retention-and-security">Data retention and security</a></li><li><a href="#client-choice">Client choice</a></li><li><a href="#review-and-contact">Review and contact</a></li></ol></nav>
       <div class="prose">
-        <h2>Purpose and scope</h2>
+        <h2 id="purpose-and-scope">Purpose and scope</h2>
         <p>
           Kaizen Blue uses AI to work efficiently while protecting client
           confidential information. This policy sets out how we use AI, what we
@@ -27,7 +28,7 @@ import Base from "../layouts/Base.astro";
           contractors, across all client engagements.
         </p>
 
-        <h2>Our commitments</h2>
+        <h2 id="our-commitments">Our commitments</h2>
         <ol>
           <li><strong>Confidential is protected.</strong> Client confidential information is processed only by AI services we have approved for that purpose, under terms that prohibit training on it. It is never entered into consumer or public AI tools.</li>
           <li><strong>Human-approved.</strong> A person reviews and approves every outbound message and deliverable.</li>
@@ -36,7 +37,7 @@ import Base from "../layouts/Base.astro";
           <li><strong>Transparent.</strong> We disclose AI use to clients up front and answer questions openly.</li>
         </ol>
 
-        <h2>How we use AI</h2>
+        <h2 id="how-we-use-ai">How we use AI</h2>
         <p>
           Our AI assistant supports correspondence, scheduling, drafting and
           administration. It currently runs on an enterprise AI service
@@ -49,7 +50,7 @@ import Base from "../layouts/Base.astro";
           <li><strong>General-purpose cloud AI</strong> (for example, Microsoft 365 Copilot): non-confidential research and drafting only. Client confidential information: not permitted.</li>
         </ul>
 
-        <h2>Client confidential information</h2>
+        <h2 id="client-confidential-information">Client confidential information</h2>
         <p>
           Client confidential information includes anything a client designates
           as confidential, or that is confidential by nature: documents, emails,
@@ -61,7 +62,7 @@ import Base from "../layouts/Base.astro";
           <li>AI processing is limited to what the engagement requires.</li>
         </ul>
 
-        <h2>Human oversight</h2>
+        <h2 id="human-oversight">Human oversight</h2>
         <p>
           AI drafts; a person decides. Nothing is sent, published or delivered to
           a client without human review and approval.
@@ -71,14 +72,14 @@ import Base from "../layouts/Base.astro";
           <li>AI outputs are checked for accuracy before use.</li>
         </ul>
 
-        <h2>Data retention and security</h2>
+        <h2 id="data-retention-and-security">Data retention and security</h2>
         <ul>
           <li>Client information is retained only as long as the engagement and contract require, then deleted or returned.</li>
           <li>Access to our AI systems is restricted to Kaizen Blue.</li>
           <li>Kaizen Blue is headquartered in Singapore and handles personal data in line with Singapore's Personal Data Protection Act (PDPA) and other applicable law. Where an engagement is subject to another jurisdiction's law, that law also applies.</li>
         </ul>
 
-        <h2>Client choice</h2>
+        <h2 id="client-choice">Client choice</h2>
         <p>
           Clients can opt out of AI-assisted handling of their information at any
           time. On request, we will exclude their correspondence and materials
@@ -90,7 +91,7 @@ import Base from "../layouts/Base.astro";
           with the subject &ldquo;AI opt-out&rdquo;. We&rsquo;ll confirm in writing.
         </p>
 
-        <h2>Review and contact</h2>
+        <h2 id="review-and-contact">Review and contact</h2>
         <p>
           This policy is reviewed at least annually, and whenever our AI tools
           change materially.
@@ -103,3 +104,11 @@ import Base from "../layouts/Base.astro";
     </div>
   </section>
 </Base>
+<script>
+  const tl = Array.from(document.querySelectorAll<HTMLAnchorElement>(".toc a"));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    tl.forEach((a) => a.classList.toggle("on", a.hash === "#" + e.target.id));
+  }), { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll(".prose h2[id]").forEach((h) => io.observe(h));
+</script>

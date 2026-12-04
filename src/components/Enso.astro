@@ -1,0 +1,72 @@
+---
+// Abstract ensō drawn from fine blue lines. Deterministic, static SVG (no JS).
+// animated=true adds a slow draw-in + drift, disabled under prefers-reduced-motion.
+const { animated = false, lines = 46, class: cls = "", label = "" } = Astro.props;
+
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+const C = 280, R = 196;
+const paths: { d: string; o: number; w: number; delay: number }[] = [];
+for (let i = 0; i < lines; i++) {
+  const t = i / (lines - 1);              // 0..1 across brush width
+  const band = (t - 0.5) * 2;             // -1..1
+  const start = -58 + rnd() * 14 + Math.abs(band) * 22;  // degrees, gap near top-right
+  const sweep = 300 - Math.abs(band) * 70 - rnd() * 30;
+  const phase = rnd() * Math.PI * 2;
+  const pts: string[] = [];
+  const steps = 90;
+  for (let k = 0; k <= steps; k++) {
+    const u = k / steps;
+    const a = ((start + sweep * u) * Math.PI) / 180;
+    // brush profile: thick in the middle of the stroke, tapering at both ends
+    const thick = Math.sin(Math.PI * Math.min(1, u * 1.15)) ** 0.6;
+    const r = R + band * 30 * thick + Math.sin(u * 9 + phase) * 2.2 * thick;
+    pts.push(`${(C + r * Math.cos(a)).toFixed(1)} ${(C + r * Math.sin(a)).toFixed(1)}`);
+  }
+  paths.push({
+    d: "M" + pts.join("L"),
+    o: +(0.18 + (1 - Math.abs(band)) * 0.6 * (0.6 + rnd() * 0.4)).toFixed(2),
+    w: +(0.6 + rnd() * 0.9).toFixed(2),
+    delay: +(rnd() * 0.9).toFixed(2),
+  });
+}
+---
+<svg
+  class={`enso ${animated ? "enso--anim" : ""} ${cls}`}
+  viewBox="0 0 560 560"
+  xmlns="http://www.w3.org/2000/svg"
+  role={label ? "img" : undefined}
+  aria-hidden={label ? undefined : "true"}
+  aria-label={label || undefined}
+>
+  <defs>
+    <linearGradient id="enso-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#93c5fd" />
+      <stop offset=".5" stop-color="#3b82f6" />
+      <stop offset="1" stop-color="#1d4ed8" />
+    </linearGradient>
+    <radialGradient id="enso-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity=".22" />
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle cx="280" cy="280" r="270" fill="url(#enso-glow)" />
+  <g class="enso__lines" fill="none" stroke="url(#enso-g)" stroke-linecap="round">
+    {paths.map((p) => (
+      <path d={p.d} stroke-opacity={p.o} stroke-width={p.w} pathLength="1" style={`--d:${p.delay}s`} />
+    ))}
+  </g>
+</svg>
+
+<style>
+  .enso { overflow: visible; }
+  .enso--anim .enso__lines { transform-origin: 280px 280px; animation: enso-drift 60s linear infinite; }
+  .enso--anim path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: enso-draw 2.4s cubic-bezier(.4,0,.2,1) forwards; animation-delay: var(--d); }
+  @keyframes enso-draw { to { stroke-dashoffset: 0; } }
+  @keyframes enso-drift { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .enso--anim .enso__lines { animation: none; }
+    .enso--anim path { animation: none; stroke-dashoffset: 0; }
+  }
+</style>

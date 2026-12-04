@@ -6,54 +6,38 @@ import Base from "../layouts/Base.astro";
   title="Contact — Kaizen Blue"
   description="Get in touch with Kaizen Blue. Email contact@kaizenblue.io. Registered office: Paya Lebar Square, Singapore."
 >
-  <section class="pagehead">
-    <div class="wrap">
-      <span class="eyebrow">Contact</span>
-      <h1 class="h1">Let's talk.</h1>
-      <p class="lead pagehead__intro">
-        Whether you're sizing up a problem, looking for a second opinion on a
-        decision, or you've already got a plan that needs an operator — send a
-        note. No pitch deck, no qualifying call. You'll hear back from the
-        person who would lead the work.
-      </p>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="contact-grid">
-        <div class="contact-card">
-          <span class="eyebrow">Email</span>
-          <a class="contact-card__value" href="mailto:contact@kaizenblue.io">
-            contact@kaizenblue.io
-          </a>
-          <a href="mailto:contact@kaizenblue.io" class="btn btn--primary contact-card__btn">
-            Email us <span class="arrow">&rarr;</span>
-          </a>
-        </div>
-
-        <div class="contact-card">
-          <span class="eyebrow">Singapore</span>
-          <address class="contact-card__value" style="font-style:normal">
-            60 Paya Lebar Road, #06-28<br />
-            Paya Lebar Square<br />
-            Singapore 409051
-          </address>
-        </div>
-
-        <div class="contact-card">
-          <span class="eyebrow">LinkedIn</span>
-          <a
-            class="contact-card__value"
-            href="https://www.linkedin.com/in/davincidaniel"
-            rel="noopener"
-            target="_blank"
-          >
-            linkedin.com/in/davincidaniel
-          </a>
+  <section class="section">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h1 class="h1" style="margin-top:14px">Let's talk.</h1>
+        <p class="lead" style="margin-top:20px">
+          Whether you're sizing up a problem, looking for a second opinion on a
+          decision, or you've already got a plan that needs an operator — send a
+          note. No pitch deck, no qualifying call. You'll hear back from the
+          person who would lead the work.
+        </p>
+        <div class="btn-group">
+          <a href="mailto:contact@kaizenblue.io" class="btn btn--primary btn--lg">Email us <span class="arrow">&rarr;</span></a>
+          {/* TODO: add secondary "Book a call" button (btn--ghost) once a booking URL exists. Omitted on purpose until then. */}
         </div>
       </div>
 
+      <div class="card rows" style="padding:8px 0">
+        <div class="row">
+          <span class="row__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <div><div class="row__label">Email</div><a class="row__value" href="mailto:contact@kaizenblue.io">contact@kaizenblue.io</a></div>
+        </div>
+        <div class="row">
+          <span class="row__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <div><div class="row__label">Singapore</div>
+            <address class="row__value">60 Paya Lebar Road, #06-28<br />Paya Lebar Square<br />Singapore 409051</address></div>
+        </div>
+        <div class="row">
+          <span class="row__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></span>
+          <div><div class="row__label">LinkedIn</div><a class="row__value" href="https://www.linkedin.com/in/davincidaniel" rel="noopener" target="_blank">linkedin.com/in/davincidaniel</a></div>
+        </div>
+      </div>
     </div>
   </section>
 </Base>

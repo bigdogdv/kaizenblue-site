@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/CRLayout.astro";
 import SecureFlow from "../../components/SecureFlow.astro";
+import SampleReport from "../../components/SampleReport.astro";
 const steps = [
   ["01","Upload","Drop in a software, SaaS, licence or managed-services agreement (PDF). Accept the terms and you're done."],
   ["02","Redact","The moment your file arrives, party names, people, contact details, addresses and bank or company IDs are stripped on our server. The AI sees only the redacted text."],
@@ -13,6 +14,14 @@ const finds = [
   ["Risk exposure","Asymmetric obligations, weak SLA credits, liability caps, audit rights and exit costs."],
   ["Remediation actions","Pointed challenge questions and the data you need from the vendor and the business owner to act."],
 ];
+const gets = [
+  ["Executive overview","Annual cost, term end, exit notice, minimum commitment."],
+  ["Renewal & exit timeline","With machine-verified notice deadlines."],
+  ["Price levers","Rated by the strength of evidence in the text."],
+  ["Remediation actions","Prioritised challenge questions for the vendor and the owner."],
+  ["Worth noting","The one clause an expert would flag first."],
+  ["Contract Owner Workbook (.xlsx)","Pre-filled from the contract, for the facts only your team knows."],
+];
 const faq = [
   ["Is it really free?","Yes. During the beta the service is free with no per-user cap. We apply a fair-use limit only to stop automated abuse."],
   ["What contracts work best?","Software, SaaS, licensing, cloud, telecoms and IT/managed-services agreements, plus their order forms and amendments. Text-based PDFs up to 20 MB."],
@@ -23,22 +32,27 @@ const faq = [
   ["Can you help us act on it?","Yes. Kaizen Blue runs contract remediation and renegotiation programmes. Reply from the report page or talk to us."],
 ];
 ---
-<Base>
-<section style="border-top:0;padding-top:110px;position:relative;overflow:hidden">
-  <div style="position:absolute;inset:-200px 0 auto 0;height:620px;background:radial-gradient(600px 300px at 70% 30%,rgba(13,96,186,.35),transparent 70%);pointer-events:none"></div>
-  <div class="wrap" style="position:relative">
-    <span class="eyebrow">Contract Remediation · Free beta</span>
-    <h1 class="h-display">Your contracts are leaking value.<br/><span class="accent">Find out where.</span></h1>
-    <p class="lead">Upload a software or services agreement and get a procurement-grade review: hidden cost drivers, renewal deadlines, exit options and the exact questions to put to your vendor. In minutes, not weeks.</p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px">
-      <a class="btn btn--primary btn--lg" href="/contract-remediation/upload/">Analyse a contract free <span class="arrow">→</span></a>
-      <a class="btn btn--ghost btn--lg" href="#report">See a sample report</a>
+<Base fab={true}>
+<section class="cr-hero" data-cr-hero>
+  <div class="cr-hero__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="split cr-hero__grid">
+      <div>
+        <span class="eyebrow">Contract Remediation · Free beta</span>
+        <h1 class="h-display" style="margin-top:16px">Your contracts are leaking value. <span class="accent">Find out where.</span></h1>
+        <p class="lead" style="margin-top:20px">Upload a software or services agreement and get a procurement-grade review: hidden cost drivers, renewal deadlines, exit options and the exact questions to put to your vendor. In minutes, not weeks.</p>
+        <div class="btn-group" style="margin-top:30px">
+          <a class="btn btn--primary btn--lg" href="/contract-remediation/upload/">Analyse a contract free <span class="arrow">→</span></a>
+          <a class="btn btn--ghost btn--lg" href="#report">See a sample report</a>
+        </div>
+      </div>
+      <div class="shot"><img src="/images/cr-sample-report.webp" alt="Sample Contract Remediation report: executive overview, notice deadline and price levers" width="1000" height="1418" /></div>
     </div>
-    <div class="grid g4" style="margin-top:72px">
-      <div><div class="h2" style="margin:0">4</div><div class="dim">headline exposure metrics per contract</div></div>
-      <div><div class="h2" style="margin:0">100%</div><div class="dim">of findings cited to a clause</div></div>
-      <div><div class="h2" style="margin:0">Redacted</div><div class="dim">before any AI model reads it</div></div>
-      <div><div class="h2" style="margin:0">30 days</div><div class="dim">then auto-deleted</div></div>
+    <div class="cr-stats">
+      <div><div class="cr-stats__n">4</div><div class="dim">headline exposure metrics per contract</div></div>
+      <div><div class="cr-stats__n">100%</div><div class="dim">of findings cited to a clause</div></div>
+      <div><div class="cr-stats__n">Redacted</div><div class="dim">before any AI model reads it</div></div>
+      <div><div class="cr-stats__n">30 days</div><div class="dim">then auto-deleted</div></div>
     </div>
   </div>
 </section>
@@ -56,36 +70,19 @@ const faq = [
   <div class="grid g4" style="margin-top:36px">{steps.map(([n,t,d])=> <div class="card"><div class="eyebrow">{n}</div><h3 class="h3">{t}</h3><p class="muted" style="margin:0;font-size:.95rem">{d}</p></div>)}</div>
 </div></section>
 
-<section id="report"><div class="wrap grid g2" style="align-items:center;gap:48px">
+<section id="report"><div class="wrap split">
   <div>
     <span class="eyebrow">What you get</span>
     <h2 class="h2">A report your CFO will read, and a workbook your contract owner can fill in.</h2>
-    <ul class="muted" style="padding-left:1.1em">
-      <li><b style="color:var(--text)">Executive overview</b>: annual cost, term end, exit notice, minimum commitment.</li>
-      <li><b style="color:var(--text)">Renewal & exit timeline</b> with machine-verified notice deadlines.</li>
-      <li><b style="color:var(--text)">Price levers</b> rated by the strength of evidence in the text.</li>
-      <li><b style="color:var(--text)">Remediation actions</b>: prioritised challenge questions for the vendor and the owner.</li>
-      <li><b style="color:var(--text)">Worth noting</b>: the one clause an expert would flag first.</li>
-      <li><b style="color:var(--text)">Contract Owner Workbook (.xlsx)</b>: a fact sheet pre-filled from the contract with challenge questions, a 1–5 leverage questionnaire with contract-based scores pre-filled, live score formulas and a data-request list. Fill in the amber cells and upload it back on your status page.</li>
+    <ul class="getlist">
+      {gets.map(([t,d])=> <li><span class="getlist__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3 3 7-7"/></svg></span><div><b>{t}</b><span>{d}</span></div></li>)}
     </ul>
+    <details class="getmore">
+      <summary>Details: Contract Owner Workbook (.xlsx)</summary>
+      <p>A fact sheet pre-filled from the contract with challenge questions, a 1–5 leverage questionnaire with contract-based scores pre-filled, live score formulas and a data-request list. Fill in the amber cells and upload it back on your status page.</p>
+    </details>
   </div>
-  <div class="card" style="padding:0;overflow:hidden;box-shadow:0 30px 80px -30px var(--glow)">
-    <div style="background:#fff;color:#1b2333;padding:26px 28px;font-size:.86rem">
-      <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0d60ba;letter-spacing:.08em;font-size:.72rem">KAIZEN BLUE · CONTRACT REVIEW</b><span style="color:#8a93a6;font-size:.72rem">SAMPLE</span></div>
-      <div style="font-size:1.25rem;font-weight:700;margin:8px 0 2px">Acme Cloud — Enterprise SaaS Renewal</div>
-      <div style="color:#5b6477">3-year subscription · 1,200 named users</div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0">
-        {[["Annual cost","USD 486k"],["Term end","31 Mar 2027"],["Exit notice","90 days"],["Min commit","USD 1.2M"]].map(([l,v])=><div style="background:#f1f5fb;border-radius:8px;padding:10px"><div style="font-size:.66rem;color:#5b6477;text-transform:uppercase">{l}</div><div style="font-weight:700">{v}</div></div>)}
-      </div>
-      <div style="background:#fff7e8;border-left:3px solid #e3a33b;padding:9px 12px;border-radius:4px;margin-bottom:12px"><b>Notice deadline: 31 Dec 2026.</b> Auto-renews for 12 months at +7% unless notified.</div>
-      {[["Uncapped annual uplift","#3fb984","Reduction signal"],["Named-user true-up","#e3a33b","Needs usage data"],["Premium support bundle","#3fb984","Reduction signal"],["Termination for convenience","#9aa4bd","None identified"]].map(([a,c,s])=><div style="display:flex;justify-content:space-between;border-top:1px solid #e7ecf4;padding:7px 0"><span>{a}</span><span style={`color:${c};font-weight:600`}>● {s}</span></div>)}
-    </div>
-    <div style="background:#f7f9fc;color:#1b2333;padding:18px 28px 22px;font-size:.8rem;border-top:4px solid #0d60ba">
-      <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0d60ba;letter-spacing:.08em;font-size:.7rem">+ CONTRACT OWNER WORKBOOK · XLSX</b><span style="color:#8a93a6;font-size:.7rem">SAMPLE</span></div>
-      <div style="display:flex;gap:4px;margin:10px 0 8px;flex-wrap:wrap">{["Instructions","Fact Sheet & Challenges","Questionnaire","Scores","Data Requests"].map((t,i)=><span style={`font-size:.66rem;padding:3px 7px;border-radius:4px;${i===2?"background:#0d60ba;color:#fff":"background:#e7ecf4;color:#44505f"}`}>{t}</span>)}</div>
-      {[["Contract auto-renews if not terminated","5","Pre-filled"],["Contract flexibility","1","Pre-filled"],["License utilisation","","Owner"],["Tool overlap","","Owner"]].map(([q,s,w])=><div style={`display:grid;grid-template-columns:1fr 34px 70px;gap:8px;padding:5px 6px;border-top:1px solid #e7ecf4;${w==="Owner"?"background:#faf1dc":""}`}><span>{q}</span><b style="text-align:center">{s||"–"}</b><span style={`font-size:.68rem;color:${w==="Owner"?"#a06a10":"#6b7280"}`}>{w}</span></div>)}
-    </div>
-  </div>
+  <SampleReport />
 </div></section>
 
 <section id="security"><div class="wrap">
@@ -108,9 +105,28 @@ const faq = [
   {faq.map(([q,a])=> <details class="card" style="margin-top:12px;padding:20px 24px"><summary style="cursor:pointer;font-weight:600">{q}</summary><p class="muted" style="margin:.8em 0 0">{a}</p></details>)}
 </div></section>
 
-<section><div class="wrap card" style="text-align:center;padding:64px 24px;background:radial-gradient(500px 200px at 50% 0,rgba(13,96,186,.3),var(--surface))">
+<section><div class="wrap"><div class="cta-panel cta-band">
   <h2 class="h2">Got a renewal coming up?</h2>
   <p class="lead" style="margin:0 auto 28px">Find the leverage before the notice window closes.</p>
   <a class="btn btn--primary btn--lg" href="/contract-remediation/upload/">Upload a contract <span class="arrow">→</span></a>
-</div></section>
+</div></div></section>
 </Base>
+<style>
+.cr-hero{border-top:0!important;position:relative;overflow:hidden;padding-block:72px 64px!important}
+.cr-hero__glow{position:absolute;inset:-200px 0 auto 0;height:620px;background:radial-gradient(600px 300px at 70% 30%,rgba(59,130,246,.28),transparent 70%);pointer-events:none}
+.cr-hero .wrap{position:relative}
+.cr-hero__grid{grid-template-columns:1.1fr .9fr}
+.cr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.cr-stats__n{font-size:32px;line-height:38px;font-weight:620;letter-spacing:-.02em}
+.cr-stats .dim{font-size:14.5px;line-height:22px;margin-top:4px}
+@media(max-width:900px){.cr-hero__grid{grid-template-columns:1fr}.cr-hero .shot{max-width:520px}}
+@media(max-width:760px){.cr-stats{grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:40px}.cr-stats__n{font-size:24px;line-height:30px}}
+.getlist{list-style:none;padding:0!important;display:grid;gap:14px;margin-top:22px!important}
+.getlist li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.getlist__icon{width:32px;height:32px;border-radius:8px;background:rgba(59,130,246,.14);color:var(--accent-2);display:grid;place-items:center}
+.getlist b{display:block;color:var(--text);font-weight:600}
+.getlist span{display:block;color:var(--text-2);font-size:15.5px;line-height:24px}
+.getmore{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+.getmore summary{cursor:pointer;font-weight:560;color:var(--text);font-size:15px}
+.getmore p{margin:10px 0 0!important;color:var(--text-2);font-size:15px;line-height:24px}
+</style>

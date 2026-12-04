@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Enso from "../components/Enso.astro";
 
 const capabilities = [
   {
@@ -43,12 +44,24 @@ const capabilities = [
   },
 ];
 
-const stats = [
-  { num: "27", label: "Countries delivered across" },
-  { num: "6", label: "Technology acquisitions integrated" },
-  { num: "450+", label: "Consultants built into a single global practice" },
-  { num: "25+", label: "Years leading enterprise transformation" },
+// Proof strip (replaces the standalone stats box)
+const proof = [
+  { num: "27", label: "countries" },
+  { num: "6", label: "acquisitions integrated" },
+  { num: "450+", label: "consultants" },
+  { num: "25+", label: "years" },
 ];
+
+// "How we work" principles — same approved copy as /about
+const principles = [
+  { lead: "Senior team, end to end.", rest: "No partners selling and juniors delivering. The people in the meeting are the people doing the work." },
+  { lead: "Diagnose in days, not quarters.", rest: "Most engagements scope inside a week. If we can't, we tell you." },
+  { lead: "Strategy and implementation in the same room.", rest: "They're the same problem." },
+  { lead: "Outcomes-tied fees where it makes sense.", rest: "We'd rather be paid for what we deliver than for the time we spend." },
+  { lead: "Leave you stronger.", rest: "We hand off cleanly. No permanent dependency, no managed-services lock-in." },
+];
+const four = capabilities.slice(0, 4);
+const cr = capabilities[4];
 ---
 
 <Base
@@ -57,104 +70,131 @@ const stats = [
 >
   <!-- Hero -->
   <section class="hero">
-    <div class="wrap">
-      <h1 class="h-display hero__headline">
-        Strategy that <span class="grad">ships</span>.
-      </h1>
-      <p class="lead hero__sub">
-        Senior-led enterprise technology, AI and M&amp;A execution. The people
-        who scope your programme are the people who deliver it.
-      </p>
-      <div class="hero__cta">
-        <a href="/contact" class="btn btn--primary btn--lg">
-          Start a conversation <span class="arrow">&rarr;</span>
-        </a>
-        <a href="#services" class="btn btn--ghost btn--lg">See what we do</a>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 class="h-display hero__headline">Strategy that <span class="grad">ships</span>.</h1>
+        <p class="lead hero__sub">
+          Senior-led enterprise technology, AI and M&amp;A execution. The people
+          who scope your programme are the people who deliver it.
+        </p>
+        <div class="btn-group">
+          <a href="/contact" class="btn btn--primary btn--lg">Start a conversation <span class="arrow">&rarr;</span></a>
+          <a href="#services" class="btn btn--ghost btn--lg">See what we do</a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- Capability blocks -->
-  <section class="section" id="services">
-    <div class="wrap">
-      <span class="eyebrow">What we do</span>
-      <div class="grid grid--3 services-grid" style="margin-top:26px">
-        {
-          capabilities.map((c) => (
-            <article class="card">
-              <span class="card__num">{c.num}</span>
-              <h2 class="h3">{c.title}</h2>
-              <p>{c.statement}</p>
-              {c.proof && <p class="card__proof">{c.proof}</p>}
-              {c.href && <p class="card__more"><a href={c.href}>Learn more &rarr;</a></p>}
-            </article>
-          ))
-        }
-      </div>
+      <div class="hero__art"><Enso animated /></div>
     </div>
   </section>
 
   <!-- Proof strip -->
-  <section class="section section--tight">
+  <div class="proof" aria-label="Founder track record">
+    <ul class="wrap proof__list">
+      {proof.map((s) => <li><b>{s.num}</b>{s.label}</li>)}
+    </ul>
+  </div>
+
+  <!-- Services -->
+  <section class="section" id="services">
     <div class="wrap">
-      <span class="eyebrow" style="display:block;margin-bottom:20px"
-        >Founder track record</span
-      >
-      <div class="stats">
-        {
-          stats.map((s) => (
-            <div class="stat">
-              <div class="stat__num">{s.num}</div>
-              <div class="stat__label">{s.label}</div>
-            </div>
-          ))
-        }
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
       </div>
+      <div class="svc-grid" id="svcGrid">
+        {four.map((c) => (
+          <a class="card" href={c.href}>
+            <span class="card__num">{c.num}</span>
+            <h2 class="h3 card__title">{c.title}</h2>
+            <p class="card__desc">{c.statement}</p>
+            <span class="card__spacer"></span>
+            {c.proof && <><hr class="card__rule" /><p class="card__proof">{c.proof}</p></>}
+            <span class="card__link">Learn more &rarr;</span>
+          </a>
+        ))}
+        <a class="card svc-feature" href={cr.href}>
+          <div style="display:flex;flex-direction:column;height:100%">
+            <span class="card__num">{cr.num} <span class="pill" style="margin-left:8px">Free beta</span></span>
+            <h2 class="h3 card__title">{cr.title}</h2>
+            <p class="card__desc">{cr.statement}</p>
+            <span class="card__spacer"></span>
+            <hr class="card__rule" />
+            <p class="card__proof">{cr.proof}</p>
+            <span class="card__link">Learn more &rarr;</span>
+          </div>
+          <div class="svc-feature__shot shot"><img src="/images/cr-sample-report.webp" alt="" width="1000" height="1418" loading="lazy" /></div>
+        </a>
+      </div>
+      <div class="svc-dots" id="svcDots" aria-hidden="true">{capabilities.map((_, i) => <span class={i === 0 ? "on" : ""}></span>)}</div>
+    </div>
+  </section>
+
+  <!-- Contract Remediation feature band -->
+  <section class="section section--elev feature-band">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Contract Remediation · Free beta</span>
+        <h2 class="h2" style="margin-top:12px">Your contracts are leaking value. <span class="accent">Find out where.</span></h2>
+        <p class="lead">Upload a software or services agreement and get a procurement-grade review: hidden cost drivers, renewal deadlines, exit options and the exact questions to put to your vendor. In minutes, not weeks.</p>
+        <div class="btn-group">
+          <a class="btn btn--primary btn--lg" href="/contract-remediation/upload/">Analyse a contract free <span class="arrow">&rarr;</span></a>
+          <a class="btn btn--ghost btn--lg" href="/contract-remediation">How it works</a>
+        </div>
+      </div>
+      <div class="shot"><img src="/images/cr-sample-report.webp" alt="Sample Contract Remediation report" width="1000" height="1418" loading="lazy" /></div>
     </div>
   </section>
 
   <!-- Differentiator -->
-  <section class="section section--tight">
-    <div class="wrap">
-      <span class="eyebrow" style="display:block;margin-bottom:16px"
-        >Why we're different</span
-      >
-      <h2 class="h2" style="max-width:20ch">
-        Strategy and execution. Same team. Same week.
-      </h2>
-      <p class="muted" style="max-width:64ch;margin-top:18px">
-        The big firms split strategy from delivery. The strategy team writes the
-        deck, hands it off, and you spend the next 18 months paying a different
-        team to figure out what the first team meant. Kaizen Blue doesn't work
-        that way. The senior who scopes your work is the senior who ships it. You
-        get the rigour of a top-tier firm and the speed of a product team — at a
-        fraction of the cost.
-      </p>
-      <p class="muted" style="max-width:64ch;margin-top:14px">
-        Senior-only by design. Every engagement is led and delivered by
-        practitioners with decades inside enterprise programmes, backed by a
-        bench of senior specialists we bring in per engagement. No juniors, no
-        pyramid.
-      </p>
+  <section class="section">
+    <div class="wrap split split--top">
+      <div>
+        <span class="eyebrow">Why we're different</span>
+        <h2 class="h2" style="margin-top:12px">Strategy and execution. Same team. Same week.</h2>
+        <p class="muted" style="margin-top:20px">
+          The big firms split strategy from delivery. The strategy team writes the
+          deck, hands it off, and you spend the next 18 months paying a different
+          team to figure out what the first team meant. Kaizen Blue doesn't work
+          that way. The senior who scopes your work is the senior who ships it. You
+          get the rigour of a top-tier firm and the speed of a product team — at a
+          fraction of the cost.
+        </p>
+        <p class="muted" style="margin-top:14px">
+          Senior-only by design. Every engagement is led and delivered by
+          practitioners with decades inside enterprise programmes, backed by a
+          bench of senior specialists we bring in per engagement. No juniors, no
+          pyramid.
+        </p>
+      </div>
+      <ol class="plist">
+        {principles.map((p) => <li><strong>{p.lead}</strong><span>{p.rest}</span></li>)}
+      </ol>
     </div>
   </section>
 
+  <!-- Selected work: hidden until case-study content exists (spec C / Home). -->
+
   <!-- Closing CTA -->
-  <section class="section section--tight">
+  <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div class="cta-band">
+      <div class="cta-panel cta-band">
         <h2 class="h2">Got something that needs doing?</h2>
         <p>
           Tell us the problem. We'll tell you the fastest path to fixing it,
           what it should cost, and who'll be in the room. No pitch deck. No
           qualifying call.
         </p>
-        <a href="/contact" class="btn btn--primary btn--lg">
-          Start a conversation <span class="arrow">&rarr;</span>
-        </a>
+        <a href="/contact" class="btn btn--primary btn--lg">Start a conversation <span class="arrow">&rarr;</span></a>
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  const g = document.getElementById("svcGrid");
+  const dots = document.querySelectorAll("#svcDots span");
+  g?.addEventListener("scroll", () => {
+    const items = Array.from(g.children) as HTMLElement[];
+    let best = 0, bd = Infinity;
+    items.forEach((el, i) => { const d = Math.abs(el.offsetLeft - g.scrollLeft - g.offsetLeft); if (d < bd) { bd = d; best = i; } });
+    dots.forEach((d, i) => d.classList.toggle("on", i === best));
+  }, { passive: true });
+</script>
