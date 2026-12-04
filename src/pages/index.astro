@@ -24,7 +24,7 @@ const capabilities = [
     title: "Technology M&A",
     statement:
       "Diligence, integration, and post-merger execution. The work that determines whether a deal actually creates value.",
-    proof: "Six acquisitions integrated across five continents in under two years.",
+    proof: "Diligence through integration, end to end.",
   },
   {
     num: "04",
@@ -46,10 +46,10 @@ const capabilities = [
 
 // Proof strip (replaces the standalone stats box)
 const proof = [
-  { num: "27", label: "countries" },
-  { num: "6", label: "acquisitions integrated" },
-  { num: "450+", label: "consultants" },
-  { num: "25+", label: "years" },
+  { num: "20+", label: "years consulting" },
+  { num: "ERP", label: "& SAP specialists" },
+  { num: "AWS · Azure · GCP", label: "" },
+  { num: "Fortune 500", label: "delivery" },
 ];
 
 // "How we work" principles — same approved copy as /about
@@ -74,8 +74,9 @@ const cr = capabilities[4];
       <div class="hero__copy">
         <h1 class="h-display hero__headline">Strategy that <span class="grad">ships</span>.</h1>
         <p class="lead hero__sub">
-          Senior-led enterprise technology, AI and M&amp;A execution. The people
-          who scope your programme are the people who deliver it.
+          IT and ERP consultants with 20+ years&rsquo; experience, delivering
+          economies of scale through intelligent AI tooling, adopted and
+          implemented.
         </p>
         <div class="btn-group">
           <a href="/contact" class="btn btn--primary btn--lg">Start a conversation <span class="arrow">&rarr;</span></a>
@@ -87,7 +88,7 @@ const cr = capabilities[4];
   </section>
 
   <!-- Proof strip -->
-  <div class="proof" aria-label="Founder track record">
+  <div class="proof" aria-label="Kaizen Blue at a glance">
     <ul class="wrap proof__list">
       {proof.map((s) => <li><b>{s.num}</b>{s.label}</li>)}
     </ul>
