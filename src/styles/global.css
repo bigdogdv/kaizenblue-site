@@ -454,3 +454,10 @@ a.row__value:hover { color: var(--accent-2); }
 .product__body p { color: var(--text-2, #C3CCDA); }
 .product__body .btn-group { margin-top: auto; padding-top: 8px; }
 @media (max-width: 760px) { .product__shot { height: 180px; padding: 20px 20px 0; } .product__body { padding: 22px; } }
+
+/* Brush ensō from the logo (2026-12-04) */
+.enso-hero { display: block; width: min(420px, 80%); height: auto; margin-inline: auto; opacity: .92; filter: drop-shadow(0 0 38px rgba(59,130,246,.35)); animation: ensoIn 1.6s ease-out both; }
+.enso-hero--static { width: min(300px, 70%); animation: none; }
+@keyframes ensoIn { from { opacity: 0; transform: scale(.94) rotate(-8deg); } to { opacity: .92; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .enso-hero { animation: none; } }
+@media (max-width: 760px) { .hero__art .enso-hero { opacity: .18; filter: none; } }
