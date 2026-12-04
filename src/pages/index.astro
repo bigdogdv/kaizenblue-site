@@ -4,12 +4,14 @@ import Base from "../layouts/Base.astro";
 const capabilities = [
   {
     num: "01",
+    href: "/what-we-do/#service-01",
     title: "Enterprise Technology Strategy",
     statement: "S/4HANA, cloud architecture, ERP modernisation, vendor decisions.",
     proof: "Founder-led SAP and cloud programmes for Fortune 500 clients.",
   },
   {
     num: "02",
+    href: "/what-we-do/#service-02",
     title: "AI Implementation",
     statement:
       "Production-grade LLMs, agentic workflows, and intelligent automation — not pilots, not demos.",
@@ -17,6 +19,7 @@ const capabilities = [
   },
   {
     num: "03",
+    href: "/what-we-do/#service-03",
     title: "Technology M&A",
     statement:
       "Diligence, integration, and post-merger execution. The work that determines whether a deal actually creates value.",
@@ -24,6 +27,7 @@ const capabilities = [
   },
   {
     num: "04",
+    href: "/what-we-do/#service-04",
     title: "Execution & Delivery",
     statement:
       "The work the big firms aren't structured to take on: stalled programs, transformations gone sideways, the decisions nobody wants to own.",
@@ -76,7 +80,7 @@ const stats = [
   <section class="section" id="services">
     <div class="wrap">
       <span class="eyebrow">What we do</span>
-      <div class="grid grid--2" style="margin-top:26px">
+      <div class="grid grid--3 services-grid" style="margin-top:26px">
         {
           capabilities.map((c) => (
             <article class="card">
@@ -84,7 +88,7 @@ const stats = [
               <h2 class="h3">{c.title}</h2>
               <p>{c.statement}</p>
               {c.proof && <p class="card__proof">{c.proof}</p>}
-              {c.href && <p><a href={c.href}>Learn more &rarr;</a></p>}
+              {c.href && <p class="card__more"><a href={c.href}>Learn more &rarr;</a></p>}
             </article>
           ))
         }

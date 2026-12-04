@@ -84,8 +84,8 @@ const services = [
   <section class="section section--tight">
     <div class="wrap">
       {
-        services.map((s) => (
-          <article class="service">
+        services.map((s, i) => (
+          <article class="service" id={`service-0${i + 1}`}>
             <div class="service__head">
               <span class="service__index">{s.index}</span>
             </div>
