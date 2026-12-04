@@ -461,3 +461,18 @@ a.row__value:hover { color: var(--accent-2); }
 @keyframes ensoIn { from { opacity: 0; transform: scale(.94) rotate(-8deg); } to { opacity: .92; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .enso-hero { animation: none; } }
 @media (max-width: 760px) { .hero__art .enso-hero { opacity: .18; filter: none; } }
+
+/* Digital ensō (preview) */
+.enso-digital { position: relative; width: min(440px, 82%); aspect-ratio: 1; margin-inline: auto; animation: ensoIn 1.6s ease-out both; }
+.enso-digital__base, .enso-digital__scan { position: absolute; inset: 9%; -webkit-mask: url(/images/enso-mark.svg) center/contain no-repeat; mask: url(/images/enso-mark.svg) center/contain no-repeat; }
+.enso-digital__base { background: linear-gradient(135deg, #EEF2F8 0%, #60A5FA 55%, #2563EB 100%); opacity: .9; filter: drop-shadow(0 0 30px rgba(59,130,246,.45)); }
+.enso-digital__scan { background: repeating-linear-gradient(0deg, rgba(7,11,20,.55) 0 1px, transparent 1px 4px); mix-blend-mode: multiply; }
+.enso-digital::after { content: ""; position: absolute; inset: 9%; -webkit-mask: url(/images/enso-mark.svg) center/contain no-repeat; mask: url(/images/enso-mark.svg) center/contain no-repeat; background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,.85) 50%, transparent 52%) 0 -100%/100% 200% no-repeat; animation: ensoSweep 6s ease-in-out 1.8s infinite; }
+@keyframes ensoSweep { 0% { background-position: 0 -100%; } 40%, 100% { background-position: 0 100%; } }
+.enso-orbit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.enso-orbit circle { fill: none; stroke: rgba(96,165,250,.22); stroke-width: .25; }
+.enso-orbit .enso-orbit__dash { stroke: rgba(96,165,250,.7); stroke-dasharray: 18 284; stroke-linecap: round; transform-origin: 50% 50%; animation: ensoOrbit 14s linear infinite; }
+.enso-orbit .enso-node { fill: #93C5FD; stroke: none; filter: drop-shadow(0 0 2px #60A5FA); }
+@keyframes ensoOrbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .enso-digital, .enso-digital::after, .enso-orbit__dash { animation: none; } }
+@media (max-width: 760px) { .hero__art .enso-digital { opacity: .2; } }
