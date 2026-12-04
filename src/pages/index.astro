@@ -29,32 +29,43 @@ const capabilities = [
       "The work the big firms aren't structured to take on: stalled programs, transformations gone sideways, the decisions nobody wants to own.",
     proof: null,
   },
+  {
+    num: "05",
+    title: "Contract Remediation",
+    statement:
+      "IT and infrastructure contract review. Find the risk, fix the terms, plan the exit.",
+    proof: "Methodology adopted by global procurement leadership.",
+    href: "/contract-remediation",
+  },
 ];
 
 const stats = [
   { num: "27", label: "Countries delivered across" },
   { num: "6", label: "Technology acquisitions integrated" },
-  { num: "500+", label: "Consultants built into a single global practice" },
-  { num: "15+", label: "Years inside Fortune 500 transformations" },
+  { num: "450+", label: "Consultants built into a single global practice" },
+  { num: "25+", label: "Years leading enterprise transformation" },
 ];
 ---
 
-<Base>
+<Base
+  title="Kaizen Blue | Enterprise Technology, AI & M&A Execution"
+  description="Senior-led enterprise technology strategy, AI implementation and technology M&A integration. The team that scopes your work ships it. Singapore and Japan."
+>
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
       <h1 class="h-display hero__headline">
-        The consulting firm that <span class="grad">actually executes</span>.
+        Strategy that <span class="grad">ships</span>.
       </h1>
       <p class="lead hero__sub">
-        Top-tier strategy. Real implementation. We don't write 80-page decks and
-        disappear. We build the systems that prove the strategy works.
+        Senior-led enterprise technology, AI and M&amp;A execution. The people
+        who scope your programme are the people who deliver it.
       </p>
       <div class="hero__cta">
         <a href="/contact" class="btn btn--primary btn--lg">
           Start a conversation <span class="arrow">&rarr;</span>
         </a>
-        <a href="/what-we-do" class="btn btn--ghost btn--lg">See what we do</a>
+        <a href="#services" class="btn btn--ghost btn--lg">See what we do</a>
       </div>
     </div>
   </section>
@@ -62,7 +73,7 @@ const stats = [
   <hr class="divider" />
 
   <!-- Capability blocks -->
-  <section class="section">
+  <section class="section" id="services">
     <div class="wrap">
       <span class="eyebrow">What we do</span>
       <div class="grid grid--2" style="margin-top:26px">
@@ -73,6 +84,7 @@ const stats = [
               <h2 class="h3">{c.title}</h2>
               <p>{c.statement}</p>
               {c.proof && <p class="card__proof">{c.proof}</p>}
+              {c.href && <p><a href={c.href}>Learn more &rarr;</a></p>}
             </article>
           ))
         }
@@ -84,7 +96,7 @@ const stats = [
   <section class="section section--tight">
     <div class="wrap">
       <span class="eyebrow" style="display:block;margin-bottom:20px"
-        >Why teams choose us</span
+        >Founder track record</span
       >
       <div class="stats">
         {
@@ -115,6 +127,12 @@ const stats = [
         that way. The senior who scopes your work is the senior who ships it. You
         get the rigour of a top-tier firm and the speed of a product team — at a
         fraction of the cost.
+      </p>
+      <p class="muted" style="max-width:64ch;margin-top:14px">
+        Senior-only by design. Every engagement is led and delivered by
+        practitioners with decades inside enterprise programmes, backed by a
+        bench of senior specialists we bring in per engagement. No juniors, no
+        pyramid.
       </p>
     </div>
   </section>

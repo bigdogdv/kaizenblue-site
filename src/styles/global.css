@@ -242,7 +242,7 @@ p + p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  height: 76px;
 }
 
 .brand {
@@ -251,7 +251,7 @@ p + p {
 }
 
 .brand__logo {
-  height: 40px;
+  height: 44px;
   width: auto;
   display: block;
   transition: opacity 0.15s ease;
@@ -315,7 +315,7 @@ p + p {
 
   .nav__menu {
     position: fixed;
-    inset: 64px 0 auto 0;
+    inset: 76px 0 auto 0;
     background: var(--bg-2);
     border-bottom: 1px solid var(--border);
     flex-direction: column;
@@ -881,3 +881,14 @@ p + p {
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-width: 767px) {
+  .brand__logo { height: 36px; }
+}
+
+/* Leadership profile */
+.profile { display: grid; gap: 32px; align-items: start; }
+.profile__photo { width: 100%; max-width: 280px; aspect-ratio: 1/1; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); }
+@media (min-width: 720px) { .profile { grid-template-columns: 280px 1fr; gap: 48px; } }
+.profile__name { margin: 0 0 4px; }
+.profile__role { color: var(--muted, #9aa4b2); margin: 0 0 18px; }
